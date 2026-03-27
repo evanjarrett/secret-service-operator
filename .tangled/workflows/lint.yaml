@@ -14,7 +14,7 @@ steps:
       CGO_ENABLED: "0"
     command: |
       go mod download
-      go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.59.1
+      go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.0
 
   - name: Run Linter
     environment:
