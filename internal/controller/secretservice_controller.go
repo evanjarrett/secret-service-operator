@@ -174,7 +174,7 @@ func (r *SecretServiceReconciler) CreateOrUpdate(ctx context.Context, obj client
 	key := client.ObjectKeyFromObject(obj)
 
 	// 1. Attempt to get the object.  This checks if it already exists.
-	if err := r.Client.Get(ctx, key, obj); err != nil {
+	if err := r.Get(ctx, key, obj); err != nil {
 		// 2. If the object is not found, create it.
 		if !errors.IsNotFound(err) {
 			return err // Return any error other than NotFound
@@ -186,14 +186,14 @@ func (r *SecretServiceReconciler) CreateOrUpdate(ctx context.Context, obj client
 		}
 
 		logger.Info("Creating resource", "object", key)
-		return r.Client.Create(ctx, obj)
+		return r.Create(ctx, obj)
 	}
 
 	// 3. If the object exists, update it.
 	existing := obj.DeepCopyObject().(client.Object) // Deep copy to avoid modifying the cache
 
 	// Use Patch to apply only the changes, improving efficiency
-	if err := r.Client.Patch(ctx, obj, client.MergeFrom(existing)); err != nil {
+	if err := r.Patch(ctx, obj, client.MergeFrom(existing)); err != nil {
 		return err
 	}
 
