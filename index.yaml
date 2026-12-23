@@ -7,6 +7,24 @@ entries:
       org.opencontainers.image.licenses: Apache-2.0
       org.opencontainers.image.source: https://github.com/evanjarrett/secret-service-operator
     apiVersion: v2
+    appVersion: v0.4.0
+    created: "2026-12-23T20:47:43.660526133Z"
+    description: A Helm chart for Kubernetes
+    digest: b40687d14403c1a7888763143a5a81846262cf3c3a24f1dbdee2e91eb782770f
+    home: https://github.com/evanjarrett/secret-service-operator/tree/main/deploy/charts/secret-service-operator
+    maintainers:
+    - name: evanjarrett
+    name: secret-service-operator
+    type: application
+    urls:
+    - https://github.com/evanjarrett/secret-service-operator/releases/download/secret-service-operator-0.4.0/secret-service-operator-0.4.0.tgz
+    version: 0.4.0
+  - annotations:
+      org.opencontainers.image.authors: Evan Jarrett
+      org.opencontainers.image.description: Create Service Endpoints based on Secrets
+      org.opencontainers.image.licenses: Apache-2.0
+      org.opencontainers.image.source: https://github.com/evanjarrett/secret-service-operator
+    apiVersion: v2
     appVersion: 0.3.2
     created: "2026-03-23T04:32:07.95507594Z"
     description: A Helm chart for Kubernetes
@@ -154,4 +172,4 @@ entries:
     urls:
     - https://evanjarrett.github.io/secret-service-operator/secret-service-operator-0.1.2.tgz
     version: 0.1.2
-generated: "2026-03-23T04:32:07.955119438Z"
+generated: "2026-12-23T20:47:43.660552691Z"
