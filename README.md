@@ -7,6 +7,19 @@ Create Service Endpoints based on Secrets
 This is designed to be used in tandom with a secrets manager.
 It allows you to specify an endpoint IP and port via a secret, and convert that into a service endpoint.
 
+Each key in the secret is the name of a Service, and its value is the address to send traffic to.
+To balance over several addresses on the same port, separate them with commas:
+
+```yaml
+stringData:
+  jellyfin: 192.0.2.10:8096
+  omada: 192.0.2.11,192.0.2.12:8043
+```
+
+Changes to the secret are applied right away. Values that can't be parsed are skipped, and any
+existing Service keeps its last valid address. The operator doesn't touch a Service or EndpointSlice
+that it didn't create. Removing a key does not delete its Service.
+
 ## Getting Started
 
 ### Prerequisites

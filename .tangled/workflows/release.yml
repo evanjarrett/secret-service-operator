@@ -19,14 +19,13 @@ steps:
 
   - name: Build and push image
     command: |
-      buildah bud \
-        --tag ${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}:${TANGLED_REF_NAME} \
-        --tag ${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}:latest \
+      IMAGE=${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}
+
+      buildah build \
+        --platform linux/amd64,linux/arm64 \
+        --manifest release \
         --file ./Dockerfile \
         .
 
-      buildah push \
-        ${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}:${TANGLED_REF_NAME}
-
-      buildah push \
-        ${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}:latest
+      buildah manifest push --all release docker://${IMAGE}:${TANGLED_REF_NAME}
+      buildah manifest push --all release docker://${IMAGE}:latest
