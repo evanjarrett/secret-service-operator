@@ -3,7 +3,9 @@ when:
     tag: ["v*"]
 
 engine: kubernetes
-image: quay.io/buildah/stable:latest
+# Pinned: buildah 1.46 overlay-mounts the build context with fuse-overlayfs, and the
+# spindle's job pods have no /dev/fuse, so builds fail there. Check before bumping.
+image: quay.io/buildah/stable:v1.43.5
 architecture: amd64
 
 environment:
@@ -12,14 +14,17 @@ environment:
 steps:
   - name: Login to registry
     command: |
+      REPO_DID_ENCODED=$(printf '%s' "${TANGLED_REPO_DID}" | sed 's/:/-/g')
       echo "${APP_PASSWORD}" | buildah login \
-        -u "${TANGLED_REPO_HANDLE}" \
+        -u "${REPO_DID_ENCODED}" \
         --password-stdin \
         ${IMAGE_REGISTRY}
 
   - name: Build and push image
     command: |
-      IMAGE=${IMAGE_REGISTRY}/${TANGLED_REPO_HANDLE}/${TANGLED_REPO_NAME}
+      set -e
+      REPO_DID_ENCODED=$(printf '%s' "${TANGLED_REPO_DID}" | sed 's/:/-/g')
+      IMAGE=${IMAGE_REGISTRY}/${REPO_DID_ENCODED}/${TANGLED_REPO_NAME}
 
       buildah build \
         --platform linux/amd64,linux/arm64 \
