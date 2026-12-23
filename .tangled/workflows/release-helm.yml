@@ -1,0 +1,29 @@
+when:
+  - event: ["push"]
+    tag: ["v*"]
+
+engine: kubernetes
+image: alpine/helm:4.3.3
+architecture: amd64
+
+environment:
+  IMAGE_REGISTRY: buoy.cr
+  # Push to the handle, not the encoded DID; see release.yml.
+  IMAGE_USER: evan.jarrett.net
+
+steps:
+  - name: Login to registry
+    command: |
+      set -e
+      REPO_DID_ENCODED=$(printf '%s' "${TANGLED_REPO_DID}" | sed 's/:/-/g')
+      echo "${APP_PASSWORD}" | helm registry login \
+        -u "${REPO_DID_ENCODED}" \
+        --password-stdin \
+        ${IMAGE_REGISTRY}
+
+  - name: Package and push Helm chart
+    command: |
+      set -e
+      VERSION=${TANGLED_REF_NAME#v}
+      helm package charts/secret-service-operator --version ${VERSION} --app-version v${VERSION}
+      helm push secret-service-operator-${VERSION}.tgz oci://${IMAGE_REGISTRY}/${IMAGE_USER}
