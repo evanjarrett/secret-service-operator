@@ -10,6 +10,9 @@ architecture: amd64
 
 environment:
   IMAGE_REGISTRY: buoy.cr
+  # Push to the handle, not the encoded DID: the registry moves uploads to the handle's
+  # path, which a login token for the DID's path doesn't cover.
+  IMAGE_USER: evan.jarrett.net
 
 steps:
   - name: Login to registry
@@ -23,8 +26,7 @@ steps:
   - name: Build and push image
     command: |
       set -e
-      REPO_DID_ENCODED=$(printf '%s' "${TANGLED_REPO_DID}" | sed 's/:/-/g')
-      IMAGE=${IMAGE_REGISTRY}/${REPO_DID_ENCODED}/${TANGLED_REPO_NAME}
+      IMAGE=${IMAGE_REGISTRY}/${IMAGE_USER}/${TANGLED_REPO_NAME}
 
       buildah build \
         --platform linux/amd64,linux/arm64 \
