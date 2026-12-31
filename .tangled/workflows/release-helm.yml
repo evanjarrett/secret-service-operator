@@ -3,7 +3,7 @@ when:
     tag: ["v*"]
 
 engine: kubernetes
-image: alpine/helm:latest
+image: alpine/helm:4.3.3
 architecture: amd64
 
 # The registry's DID; see release.yml.
