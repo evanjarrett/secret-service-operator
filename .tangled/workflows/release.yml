@@ -33,6 +33,7 @@ steps:
       IMAGE=${IMAGE_REGISTRY}/${IMAGE_USER}/${TANGLED_REPO_NAME}
 
       buildah build \
+        --layers \
         --platform linux/amd64,linux/arm64 \
         --manifest release \
         --file ./Dockerfile \
