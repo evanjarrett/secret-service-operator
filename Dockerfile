@@ -31,4 +31,12 @@ WORKDIR /
 COPY --from=builder /workspace/manager .
 USER 65532:65532
 
+# The base image's annotations are inherited, and labels do not replace them, so the release
+# workflow passes the same description and source as annotations. Keep both in step.
+LABEL org.opencontainers.image.title="secret-service-operator" \
+      org.opencontainers.image.description="Create Service Endpoints based on Secrets" \
+      org.opencontainers.image.source="https://tangled.org/evan.jarrett.net/secret-service-operator" \
+      org.opencontainers.image.licenses="Apache-2.0" \
+      io.atcr.readme="https://tangled.org/evan.jarrett.net/secret-service-operator/raw/main/README.md"
+
 ENTRYPOINT ["/manager"]

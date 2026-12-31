@@ -32,10 +32,14 @@ steps:
       IMAGE_USER=$(printf '%s' "${TANGLED_REPO_DID}" | tr ':' '-')
       IMAGE=${IMAGE_REGISTRY}/${IMAGE_USER}/${TANGLED_REPO_NAME}
 
+      # The annotations replace the ones inherited from the distroless base, which the
+      # registry page would show. They have the same values as the labels in the Dockerfile.
       buildah build \
         --layers \
         --platform linux/amd64,linux/arm64 \
         --manifest release \
+        --annotation "org.opencontainers.image.description=Create Service Endpoints based on Secrets" \
+        --annotation "org.opencontainers.image.source=https://tangled.org/evan.jarrett.net/secret-service-operator" \
         --file ./Dockerfile \
         .
 
