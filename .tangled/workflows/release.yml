@@ -8,24 +8,28 @@ engine: kubernetes
 image: quay.io/buildah/stable:v1.43.5
 architecture: amd64
 
+# The registry's DID. The login below uses the run's own OIDC token, which the
+# registry accepts for the refs its CI rule for this repository allows
+# (Settings, Pipelines), so no registry password is stored.
+audience: did:plc:c6d3bbejtkn5wrmwmse7wuye
+
 environment:
-  IMAGE_REGISTRY: buoy.cr
-  # Push to the handle, not the encoded DID: the registry moves uploads to the handle's
-  # path, which a login token for the DID's path doesn't cover.
-  IMAGE_USER: evan.jarrett.net
+  IMAGE_REGISTRY: beta.seamark.cr
 
 steps:
   - name: Login to registry
     command: |
-      REPO_DID_ENCODED=$(printf '%s' "${TANGLED_REPO_DID}" | sed 's/:/-/g')
-      echo "${APP_PASSWORD}" | buildah login \
-        -u "${REPO_DID_ENCODED}" \
+      # The repository owner's DID; a username cannot hold colons.
+      IMAGE_USER=$(printf '%s' "${TANGLED_REPO_DID}" | tr ':' '-')
+      echo "${TANGLED_ID_TOKEN}" | buildah login \
+        -u "${IMAGE_USER}" \
         --password-stdin \
         ${IMAGE_REGISTRY}
 
   - name: Build and push image
     command: |
       set -e
+      IMAGE_USER=$(printf '%s' "${TANGLED_REPO_DID}" | tr ':' '-')
       IMAGE=${IMAGE_REGISTRY}/${IMAGE_USER}/${TANGLED_REPO_NAME}
 
       buildah build \
